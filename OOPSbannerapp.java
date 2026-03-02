@@ -1,18 +1,58 @@
-public class OOPSBannerApp {
+public class BannerApp {
 
     public static void main(String[] args) {
+        // Build banner letter lines
+        String[] o = buildO();
+        String[] p = buildP();
+        String[] s = buildS();
 
-        // UC5: Array declaration + initialization using String.join()
-        String[] banner = {
-                String.join("", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*"),
-                String.join("", "*", " ", "O", "O", "P", "S", " ", "B", "A", "N", "N", "E", "R", " ", "*"),
-                String.join("", "*", " ", "U", "C", "5", " ", "-", " ", "A", "R", "R", "A", "Y", " ", "*"),
-                String.join("", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*")
-        };
+        // Combine lines into full banner
+        int height = o.length; // each letter is same height
+        String[] banner = new String[height];
 
-        // Display banner using enhanced for loop
+        for (int i = 0; i < height; i++) {
+            banner[i] = o[i] + "   " + p[i] + "   " + s[i];  
+        }
+
+        // Display
         for (String line : banner) {
             System.out.println(line);
         }
+    }
+
+    // Static helper method for 'O'
+    public static String[] buildO() {
+        return new String[]{
+            "  OOO  ",
+            " O   O ",
+            "O     O",
+            "O     O",
+            " O   O ",
+            "  OOO  "
+        };
+    }
+
+    // Static helper method for 'P'
+    public static String[] buildP() {
+        return new String[]{
+            "PPPPP  ",
+            "P    P ",
+            "PPPPP  ",
+            "P      ",
+            "P      ",
+            "P      "
+        };
+    }
+
+    // Static helper method for 'S'
+    public static String[] buildS() {
+        return new String[]{
+            " SSSSS ",
+            "S      ",
+            " SSSS  ",
+            "     S ",
+            "S    S ",
+            " SSSS  "
+        };
     }
 }
